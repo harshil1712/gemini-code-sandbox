@@ -4,15 +4,42 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "gemini-vibe-code",
+	"name": "gemini-code-sandbox",
 	"main": "src/index.ts",
 	"compatibility_date": "2025-11-19",
+	"compatibility_flags": ["nodejs_compat"],
 	"assets": {
 		"binding": "ASSETS",
-		"directory": "./public"
+		"directory": "./public",
+		"run_worker_first": true
 	},
 	"observability": {
 		"enabled": true
+	},
+	"containers": [
+    {
+      "class_name": "Sandbox",
+      "image": "./Dockerfile",
+      "instance_type": "lite",
+      "max_instances": 1,
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "Sandbox",
+        "name": "Sandbox",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "new_sqlite_classes": ["Sandbox"],
+      "tag": "v1",
+    },
+  ],
+	"vars": {
+		"SANDBOX_LOG_LEVEL": "warn"
 	}
 	/**
 	 * Smart Placement
